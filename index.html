@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Form</title>
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body{
+        background-color:#f1f5f9;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+    }
+
+    .container{
+        width:460px;
+        background:#ffffff;
+        border-radius:10px;
+        box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        overflow:hidden;
+    }
+
+    /* หัวข้อ */
+    .header{
+        background-color:#2563eb;
+        color:white;
+        padding:20px;
+        text-align:center;
+        border-bottom:4px solid #1d4ed8;
+    }
+
+    .header h2{
+        font-size:24px;
+    }
+
+    /* เนื้อหา Form */
+    .form-content{
+        padding:30px;
+    }
+
+    .form-group{
+        margin-bottom:18px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:6px;
+        font-weight:bold;
+        color:#1e293b;
+    }
+
+    input,
+    select,
+    textarea{
+        width:100%;
+        padding:10px;
+        border:1px solid #cbd5e1;
+        border-radius:6px;
+        font-size:14px;
+        outline:none;
+        transition:0.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus{
+        border-color:#2563eb;
+        box-shadow:0 0 5px rgba(37,99,235,0.3);
+    }
+
+    textarea{
+        resize:none;
+    }
+
+    .option-group{
+        margin-top:8px;
+    }
+
+    .option-group label{
+        display:inline-block;
+        margin-right:15px;
+        font-weight:normal;
+    }
+
+    button{
+        width:100%;
+        padding:12px;
+        background-color:#2563eb;
+        color:white;
+        border:none;
+        border-radius:6px;
+        font-size:15px;
+        font-weight:bold;
+        cursor:pointer;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background-color:#1d4ed8;
+    }
+
+    .error{
+        color:red;
+        font-size:13px;
+        margin-top:5px;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- หัวข้อ -->
+    <div class="header">
+        <h2>สมัครสมาชิกนักศึกษาออนไลน์</h2>
+    </div>
+
+    <!-- Form -->
+    <div class="form-content">
+
+        <form id="myForm">
+
+            <!-- Text Box -->
+            <div class="form-group">
+                <label for="username">ชื่อผู้ใช้</label>
+                <input type="text" id="username"
+                placeholder="กรอกชื่อผู้ใช้">
+                <div class="error" id="userError"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">รหัสผ่าน</label>
+                <input type="password" id="password"
+                placeholder="กรอกรหัสผ่าน">
+                <div class="error" id="passError"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email"
+                placeholder="example@email.com">
+                <div class="error" id="emailError"></div>
+            </div>
+
+            <!-- Radio Button -->
+            <div class="form-group">
+                <label>เพศ</label>
+
+                <div class="option-group">
+                    <label>
+                        <input type="radio" name="gender">
+                        ชาย
+                    </label>
+
+                    <label>
+                        <input type="radio" name="gender">
+                        หญิง
+                    </label>
+                </div>
+            </div>
+
+            <!-- Checkbox -->
+            <div class="form-group">
+                <label>ความสนใจ</label>
+
+                <div class="option-group">
+                    <label><input type="checkbox"> กีฬา</label>
+                    <label><input type="checkbox"> ดนตรี</label>
+                    <label><input type="checkbox"> อ่านหนังสือ</label>
+                </div>
+            </div>
+
+            <!-- Select -->
+            <div class="form-group">
+                <label for="province">จังหวัด</label>
+
+                <select id="province">
+                    <option value="">-- เลือกจังหวัด --</option>
+                    <option>กรุงเทพมหานคร</option>
+                    <option>เชียงใหม่</option>
+                    <option>ศรีสะเกษ</option>
+                </select>
+            </div>
+
+            <!-- Textarea -->
+            <div class="form-group">
+                <label for="detail">รายละเอียดเพิ่มเติม</label>
+
+                <textarea id="detail" rows="4"
+                placeholder="กรอกรายละเอียดเพิ่มเติม"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit">Submit</button>
+
+        </form>
+
+    </div>
+</div>
+
+<script>
+
+document.getElementById("myForm").addEventListener("submit", function(event){
+
+    let valid = true;
+
+    // Clear Error
+    document.getElementById("userError").innerHTML = "";
+    document.getElementById("passError").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+
+    // Validation Username
+    let username =
+    document.getElementById("username").value;
+
+    if(username.trim() === ""){
+        document.getElementById("userError").innerHTML =
+        "กรุณากรอกชื่อผู้ใช้";
+        valid = false;
+    }
+
+    // Validation Password
+    let password =
+    document.getElementById("password").value;
+
+    if(password.length < 6){
+        document.getElementById("passError").innerHTML =
+        "รหัสผ่านต้องมีอย่างน้อย 6 ตัวอักษร";
+        valid = false;
+    }
+
+    // Validation Email
+    let email =
+    document.getElementById("email").value;
+
+    if(!email.includes("@")){
+        document.getElementById("emailError").innerHTML =
+        "กรุณากรอก Email ให้ถูกต้อง";
+        valid = false;
+    }
+
+    // Prevent Submit
+    if(!valid){
+        event.preventDefault();
+    }else{
+        alert("บันทึกข้อมูลเรียบร้อย");
+    }
+
+});
+
+</script>
+
+</body>
+</html>
